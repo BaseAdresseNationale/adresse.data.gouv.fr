@@ -382,36 +382,21 @@ export default async function Outils() {
             )}
           />
           <Card
-            title={<>L&apos;explorateur FANTOIR  <Badge noIcon severity="new">Déprécié</Badge></>}
+            title="Explorateur TOPO"
             titleAs="h5"
-            desc="Consulter la base FANTOIR de la Direction générale des finances publiques (DGFIP) en quelques clics."
+            desc="Consulter la base TOPO de la Direction générale des finances publiques (DGFIP) en quelques clics."
             className="fr-card--horizontal-tier fr-card--md"
             footer={(
-              <ul className="fr-btns-group fr-btns-group--sm fr-btns-group--equisized fr-btns-group--inline-reverse fr-btns-group--inline-lg">
-                <li>
-                  <Button
-                    className="fr-btn fr-btn"
-                    linkProps={{
-                      href: '/outils/fantoir',
-                    }}
-                    size="small"
-                  >
-                    Explorateur FANTOIR
-                  </Button>
-                </li>
-                <li>
-                  <Button
-                    className="fr-btn fr-btn--secondary"
-                    linkProps={{
-                      href: 'https://doc.adresse.data.gouv.fr/docs/documentation-generale/utiliser-la-base-adresse-nationale/adresses-et-fantoir',
-                      target: '_blank',
-                    }}
-                    size="small"
-                  >
-                    Documentation
-                  </Button>
-                </li>
-              </ul>
+              <Button
+                className="fr-btn fr-btn"
+                linkProps={{
+                  href: 'https://data.economie.gouv.fr/explore/assets/topo-fichier-des-entites-topographiques/view/?page=1&refine=code_dep%3A76&refine=code_commune%3A681&orderBy=libelle+ASC',
+                  target: '_blank',
+                }}
+                size="small"
+              >
+                Explorateur TOPO
+              </Button>
             )}
           />
           <Card
