@@ -17,7 +17,7 @@ const isExported = statement => ts.canHaveModifiers(statement)
 
 const functionBody = node => node && (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) ? node.body : undefined
 
-// Un handler réexporté (`export { handler as POST }`) n'a pas de corps ici : il échoue, le garde n'y est pas vérifiable.
+// Un handler réexporté (`export { handler as POST }`, `export * from`) n'a pas de corps ici : il échoue, le garde n'y est pas vérifiable.
 function findMutatingHandlers(sourceFile) {
   const handlers = []
   for (const statement of sourceFile.statements) {
@@ -35,6 +35,9 @@ function findMutatingHandlers(sourceFile) {
       for (const element of statement.exportClause.elements) {
         if (MUTATING_METHODS.has(element.name.text)) handlers.push({ name: element.name.text, body: undefined })
       }
+    }
+    if (ts.isExportDeclaration(statement) && !statement.exportClause && !statement.isTypeOnly) {
+      handlers.push({ name: 'export *', body: undefined })
     }
   }
   return handlers
