@@ -49,3 +49,26 @@ test('a successful logout leaves for ProConnect and clears an earlier failure', 
   assert.deepEqual(navigations, [PROVIDER_LOGOUT])
   assert.equal(hasLogoutFailed(), false)
 })
+
+// Le garde anti-requête intersite refuse toute déconnexion qui n'est pas un POST JSON.
+test('an expired session logs out by a JSON POST that carries the return path and the reason', () => {
+  const requests = []
+  const logoutModule = loadLogout(async (url, init) => {
+    requests.push({ url, method: init.method, headers: { ...init.headers }, body: JSON.parse(init.body) })
+    return Response.json({ redirectUrl: PROVIDER_LOGOUT })
+  })
+  const { redirectToLogoutOnSessionExpired } = loadTsModule({
+    url: new URL('./sessionExpired.ts', import.meta.url),
+    imports: { '@/utils/logout': logoutModule },
+    globals: { window: {} },
+  })
+
+  redirectToLogoutOnSessionExpired()
+
+  assert.deepEqual(requests, [{
+    url: '/api/logout',
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: { returnUrl: '/admin', reason: 'session_expired' },
+  }])
+})
