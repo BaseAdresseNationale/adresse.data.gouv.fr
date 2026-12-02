@@ -15,18 +15,14 @@ import {
 
 const PROVIDER_AUTHORIZE = 'https://proconnect.example/authorize'
 const USERINFO_ENDPOINT = 'https://proconnect.example/userinfo'
-const JWKS_URI = 'https://proconnect.example/jwks'
 const USERINFO_CLAIMS = { sub: 'agent-sub', email: 'agent@thourotte.fr' }
 const customFetch = Symbol('customFetch')
 
-// Like openid-client, the userinfo call goes through the configuration's customFetch, then the JWKS when the answer is signed.
+// Like openid-client, the userinfo call goes through the configuration's customFetch.
 async function fetchUserInfo(config, accessToken, expectedSub) {
   assert.equal(accessToken, 'access-token')
   assert.equal(expectedSub, USERINFO_CLAIMS.sub)
   const response = await config[customFetch](USERINFO_ENDPOINT, { method: 'GET', headers: { authorization: `Bearer ${accessToken}` } })
-  if (response.headers.get('content-type').startsWith('application/jwt')) {
-    await config[customFetch](JWKS_URI, { method: 'GET', headers: {} })
-  }
   await response.text()
   return USERINFO_CLAIMS
 }
@@ -110,12 +106,11 @@ test('without PC_USERINFO_SIGNED_RESPONSE_ALG the login stops before ProConnect'
 const providerConfig = () => ({ serverMetadata: () => ({ userinfo_endpoint: USERINFO_ENDPOINT }) })
 
 const providerFetch = userinfoResponse => async (url) => {
-  if (url === USERINFO_ENDPOINT) return userinfoResponse()
-  assert.equal(url, JWKS_URI)
-  return Response.json({ keys: [] })
+  assert.equal(url, USERINFO_ENDPOINT)
+  return userinfoResponse()
 }
 
-test('the signed userinfo is kept raw while openid-client still checks it', async () => {
+test('the signed userinfo is kept raw', async () => {
   for (const contentType of ['application/jwt', 'application/jwt; charset=utf-8']) {
     const { oauth } = loadOauth({ fetch: providerFetch(() => new Response('header.payload.signature', { headers: { 'content-type': contentType } })) })
 

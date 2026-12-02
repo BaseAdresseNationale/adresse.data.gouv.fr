@@ -43,7 +43,7 @@ const USERINFO_ALG_MISSING = 'PC_USERINFO_SIGNED_RESPONSE_ALG manquante : l\'API
 
 const JWT_MEDIA_TYPE = 'application/jwt'
 
-// Garde le JWT userinfo brut pour que l'API BAN le vérifie ; `fetchUserInfo` contrôle toujours `sub`, `iss` et `aud`.
+// Garde le JWT userinfo brut : l'API BAN vérifie sa signature, `fetchUserInfo` ne la vérifie pas.
 export const fetchSignedUserinfo = async ({ config, accessToken, expectedSub }: {
   config: client.Configuration
   accessToken: string
