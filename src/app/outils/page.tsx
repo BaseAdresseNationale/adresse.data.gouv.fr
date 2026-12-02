@@ -364,7 +364,7 @@ export default async function Outils() {
       >
         <CardContainer $cols={2}>
           <Card
-            title={<>API FANTOIR  <Badge noIcon severity="new">Dépréciée</Badge></>}
+            title={<>API FANTOIR  <Badge severity="warning">Dépréciée</Badge></>}
             titleAs="h5"
             desc="Consulter la base FANTOIR de la Direction générale des finances publiques (DGFIP)."
             className="fr-card--horizontal-tier fr-card--md"
@@ -382,7 +382,7 @@ export default async function Outils() {
             )}
           />
           <Card
-            title={<>Explorateur TOPO <Badge noIcon severity="new">Nouveau</Badge></>}
+            title={<>Explorateur TOPO <Badge severity="success">Nouveau</Badge></>}
             titleAs="h5"
             desc="Consulter la base TOPO de la Direction générale des finances publiques (DGFIP) en quelques clics."
             className="fr-card--horizontal-tier fr-card--md"
