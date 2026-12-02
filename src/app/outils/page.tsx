@@ -122,7 +122,7 @@ export default async function Outils() {
               )}
             />
             <Card
-              title={<>Service d&apos;autocomplétion <Badge noIcon severity="new">Nouveau</Badge></>}
+              title="Service d'autocomplétion"
               titleAs="h5"
               desc="Faciliter la saisie en suggérant des localisants probables au fur et à mesure de la saisie d’adresses ou de noms de lieux."
               imageAlt="Illustration le service d'autocomplétion du géocodeur"
@@ -162,7 +162,7 @@ export default async function Outils() {
               )}
             />
             <Card
-              title={<>Certificat d&apos;adressage <Badge noIcon severity="new">Nouveau</Badge></>}
+              title="Certificat d'adressage"
               titleAs="h5"
               desc="Générer un certificat d'adressage officiel en un clic"
               imageAlt="Illustation certificat d'adressage"
@@ -308,7 +308,7 @@ export default async function Outils() {
             )}
           />
           <Card
-            title={<>API Validateur BAL <Badge noIcon severity="new">Nouveau</Badge></>}
+            title="API Validateur BAL"
             titleAs="h5"
             desc="Vérifier la conformité de votre fichier Base Adresse Locale via une API."
             className="fr-card--horizontal-tier fr-card--md"
@@ -382,7 +382,7 @@ export default async function Outils() {
             )}
           />
           <Card
-            title="Explorateur TOPO"
+            title={<>Explorateur TOPO <Badge noIcon severity="new">Nouveau</Badge></>}
             titleAs="h5"
             desc="Consulter la base TOPO de la Direction générale des finances publiques (DGFIP) en quelques clics."
             className="fr-card--horizontal-tier fr-card--md"
