@@ -27,7 +27,7 @@ async function fetchUserInfo(config, accessToken, expectedSub) {
   return USERINFO_CLAIMS
 }
 
-function loadOauth({ secret = 'a'.repeat(32), userinfoAlg = 'RS256', fetch } = {}) {
+function loadOauth({ secret = 'a'.repeat(32), fetch } = {}) {
   const discoveries = []
   const oauth = loadTsModule({
     url: new URL('./oauth.ts', import.meta.url),
@@ -52,7 +52,7 @@ function loadOauth({ secret = 'a'.repeat(32), userinfoAlg = 'RS256', fetch } = {
       '@/utils/url': loadUrlModule(),
     },
     globals: {
-      process: { env: { HOST: SITE, CALLBACK_URL: '/api/login-callback', PC_PROVIDER: 'https://proconnect.example', PC_USERINFO_SIGNED_RESPONSE_ALG: userinfoAlg } },
+      process: { env: { HOST: SITE, CALLBACK_URL: '/api/login-callback', PC_PROVIDER: 'https://proconnect.example' } },
       console: { error() {} },
       fetch,
     },
@@ -89,17 +89,6 @@ test('the login sends the agent to ProConnect and remembers only an internal ret
     for (const name of ['nonce', 'state', 'auth_return_to']) {
       assert.doesNotMatch(byName[name].at(-1), /Domain=/, name)
     }
-  }
-})
-
-test('without PC_USERINFO_SIGNED_RESPONSE_ALG the login stops before ProConnect', async () => {
-  for (const userinfoAlg of ['', null]) {
-    const { response, discoveries } = await login({ userinfoAlg })
-
-    assert.equal(response.status, 500)
-    assert.match((await response.json()).error, /PC_USERINFO_SIGNED_RESPONSE_ALG manquante/)
-    assert.deepEqual(response.headers.getSetCookie(), [])
-    assert.deepEqual(discoveries, [])
   }
 })
 

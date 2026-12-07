@@ -31,15 +31,13 @@ export const getProviderConfig = async () => {
     `${process.env.PC_CLIENT_ID}`,
     {
       id_token_signed_response_alg: process.env.PC_ID_TOKEN_SIGNED_RESPONSE_ALG,
-      userinfo_signed_response_alg: process.env.PC_USERINFO_SIGNED_RESPONSE_ALG || undefined,
+      userinfo_signed_response_alg: 'RS256',
     },
     client.ClientSecretPost(process.env.PC_CLIENT_SECRET),
     configOptions
   )
   return config
 }
-
-const USERINFO_ALG_MISSING = 'PC_USERINFO_SIGNED_RESPONSE_ALG manquante : l\'API BAN exige une réponse userinfo signée'
 
 const JWT_MEDIA_TYPE = 'application/jwt'
 
@@ -91,11 +89,6 @@ export const getAuthorizationControllerFactory = async (req: NextRequest) => {
     if (!(error instanceof SessionSecretError)) throw error
     console.error(error.message)
     return NextResponse.json({ error: error.message }, { status: 500 })
-  }
-
-  if (!process.env.PC_USERINFO_SIGNED_RESPONSE_ALG) {
-    console.error(USERINFO_ALG_MISSING)
-    return NextResponse.json({ error: USERINFO_ALG_MISSING }, { status: 500 })
   }
 
   try {
