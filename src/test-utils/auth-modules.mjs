@@ -76,8 +76,8 @@ export function loadRequestGuardModule({ nextServer }) {
 export const SITE_JSON_HEADERS = { 'Origin': SITE, 'Content-Type': 'application/json' }
 
 // Seals a session the way the login callback does, for route tests that need a connected agent.
-export const sealAgent = ({ sessionId = 'session-id', identity = { sub: 'agent-sub', email: 'agent@thourotte.fr' }, secure = false } = {}) =>
-  loadIdentityModule({ secure }).sealSession({ sessionId, identity, expiresAt: new Date(Date.now() + 3600 * 1000) })
+export const sealAgent = ({ sessionId = 'session-id', identity = { sub: 'agent-sub', email: 'agent@thourotte.fr' } } = {}) =>
+  loadIdentityModule().sealSession({ sessionId, identity, expiresAt: new Date(Date.now() + 3600 * 1000) })
 
 // Set-Cookie headers of a response, grouped by cookie name, in emission order.
 export function setCookiesByName(response) {

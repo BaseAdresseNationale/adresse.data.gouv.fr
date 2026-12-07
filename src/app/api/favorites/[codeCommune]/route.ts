@@ -35,7 +35,7 @@ export async function DELETE(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...banAgentHeaders(agent),
+          ...banAgentHeaders(agent.sessionId),
         },
         body: JSON.stringify({ districtID }),
       }

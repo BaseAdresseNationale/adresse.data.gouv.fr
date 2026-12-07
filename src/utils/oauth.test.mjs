@@ -33,8 +33,8 @@ function loadOauth({ secret = 'a'.repeat(32), fetch } = {}) {
     url: new URL('./oauth.ts', import.meta.url),
     imports: {
       'openid-client': {
-        discovery: async () => {
-          discoveries.push(true)
+        discovery: async (_server, _clientId, metadata) => {
+          discoveries.push(metadata)
           return {}
         },
         randomNonce: () => 'nonce-value',
@@ -92,29 +92,26 @@ test('the login sends the agent to ProConnect and remembers only an internal ret
   }
 })
 
-const providerConfig = () => ({ serverMetadata: () => ({ userinfo_endpoint: USERINFO_ENDPOINT }) })
+// With these settings, openid-client refuses an id_token or a userinfo response not signed in RS256.
+test('the provider configuration requires an id_token and a userinfo response signed in RS256', async () => {
+  const { oauth, discoveries } = loadOauth()
 
-const providerFetch = userinfoResponse => async (url) => {
-  assert.equal(url, USERINFO_ENDPOINT)
-  return userinfoResponse()
-}
+  await oauth.getProviderConfig()
 
-test('the signed userinfo is kept raw', async () => {
-  for (const contentType of ['application/jwt', 'application/jwt; charset=utf-8']) {
-    const { oauth } = loadOauth({ fetch: providerFetch(() => new Response('header.payload.signature', { headers: { 'content-type': contentType } })) })
-
-    const { userinfo, jwt } = await oauth.fetchSignedUserinfo({ config: providerConfig(), accessToken: 'access-token', expectedSub: 'agent-sub' })
-
-    assert.equal(jwt, 'header.payload.signature', contentType)
-    assert.deepEqual(userinfo, USERINFO_CLAIMS)
-  }
+  assert.equal(discoveries.length, 1)
+  assert.equal(discoveries[0].id_token_signed_response_alg, 'RS256')
+  assert.equal(discoveries[0].userinfo_signed_response_alg, 'RS256')
 })
 
-test('a JSON userinfo is refused', async () => {
-  const { oauth } = loadOauth({ fetch: providerFetch(() => Response.json(USERINFO_CLAIMS)) })
+test('the signed userinfo is kept raw', async () => {
+  const fetch = async (url) => {
+    assert.equal(url, USERINFO_ENDPOINT)
+    return new Response('header.payload.signature', { headers: { 'content-type': 'application/jwt' } })
+  }
+  const { oauth } = loadOauth({ fetch })
 
-  await assert.rejects(
-    oauth.fetchSignedUserinfo({ config: providerConfig(), accessToken: 'access-token', expectedSub: 'agent-sub' }),
-    { message: /non signée/ },
-  )
+  const { userinfo, jwt } = await oauth.fetchSignedUserinfo({ config: {}, accessToken: 'access-token', expectedSub: 'agent-sub' })
+
+  assert.equal(jwt, 'header.payload.signature')
+  assert.deepEqual(userinfo, USERINFO_CLAIMS)
 })

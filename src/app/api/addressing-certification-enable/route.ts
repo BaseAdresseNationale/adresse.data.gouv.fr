@@ -101,7 +101,7 @@ export async function POST(request: NextRequest) {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        ...banAgentHeaders(agent),
+        ...banAgentHeaders(agent.sessionId),
       },
       body: JSON.stringify({ districtID, config: sanitizedConfig }),
     })

@@ -39,7 +39,7 @@ export async function GET() {
     }
 
     const response = await fetch(`${env('NEXT_PUBLIC_API_BAN_URL')}/api/alerts/subscribers`, {
-      headers: banAgentHeaders(agent),
+      headers: banAgentHeaders(agent.sessionId),
     })
 
     if (!response.ok) {
@@ -94,7 +94,7 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...banAgentHeaders(agent),
+        ...banAgentHeaders(agent.sessionId),
       },
       body: JSON.stringify(payload),
     })
@@ -158,7 +158,7 @@ export async function PATCH(request: NextRequest) {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        ...banAgentHeaders(agent),
+        ...banAgentHeaders(agent.sessionId),
       },
       body: JSON.stringify(updateData),
     })
@@ -213,7 +213,7 @@ export async function DELETE(request: NextRequest) {
 
     const response = await fetch(`${env('NEXT_PUBLIC_API_BAN_URL')}/api/alerts/subscription/${encodePathSegment(body.id)}`, {
       method: 'DELETE',
-      headers: banAgentHeaders(agent),
+      headers: banAgentHeaders(agent.sessionId),
     })
 
     if (!response.ok) {

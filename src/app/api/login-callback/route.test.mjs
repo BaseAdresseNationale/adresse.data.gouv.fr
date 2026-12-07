@@ -47,7 +47,7 @@ function loadCallback({ secure = false, apiAnswer, unsignedUserinfo = false }) {
         getCurrentUrl: req => new URL(req.url),
         fetchSignedUserinfo: async ({ expectedSub }) => {
           assert.equal(expectedSub, USERINFO.sub)
-          if (unsignedUserinfo) throw new Error('Réponse userinfo non signée')
+          if (unsignedUserinfo) throw new Error('Lecture de userinfo impossible')
           return { userinfo: USERINFO, jwt: SIGNED_USERINFO }
         },
       },

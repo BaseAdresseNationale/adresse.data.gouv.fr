@@ -56,7 +56,7 @@ export async function POST(request: NextRequest, props: { params: Promise<{ idAd
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      ...(agent ? banAgentHeaders(agent) : { Authorization: `Token ${BAN_API_TOKEN}` }),
+      ...(agent ? banAgentHeaders(agent.sessionId) : { Authorization: `Token ${BAN_API_TOKEN}` }),
     },
     body: JSON.stringify({ addressID }),
   })

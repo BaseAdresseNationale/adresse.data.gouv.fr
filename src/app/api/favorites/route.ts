@@ -18,7 +18,7 @@ export async function GET() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...banAgentHeaders(agent),
+        ...banAgentHeaders(agent.sessionId),
       },
       body: JSON.stringify({}),
     })
@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...banAgentHeaders(agent),
+        ...banAgentHeaders(agent.sessionId),
       },
       body: JSON.stringify({ districtID: banCommune.banId }),
     })

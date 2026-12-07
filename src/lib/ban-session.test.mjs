@@ -50,7 +50,7 @@ test('a refused, incomplete or already expired session fails the creation', asyn
   ]
   for (const [label, answer] of answers) {
     const { api } = loadBanSession(answer)
-    await assert.rejects(api.createBanSession({ idToken: 'raw.id.token', userinfo: 'raw.userinfo.jwt' }), { name: 'BanSessionError' }, label)
+    await assert.rejects(api.createBanSession({ idToken: 'raw.id.token', userinfo: 'raw.userinfo.jwt' }), { message: /^Session BAN / }, label)
   }
 })
 
@@ -85,7 +85,7 @@ test('revoking sends the session header and always resolves', async () => {
 test('agent headers carry the service token and the session id, nothing else', () => {
   const { api } = loadBanSession(() => new Response(null))
   assert.deepEqual(
-    { ...api.banAgentHeaders({ sessionId: SESSION_ID, identity: { sub: 'agent-sub', siret: '21600627000019' } }) },
+    { ...api.banAgentHeaders(SESSION_ID) },
     { 'Authorization': 'Token ban-token', 'X-Ban-Session': SESSION_ID },
   )
 })
