@@ -30,13 +30,33 @@ export const getProviderConfig = async () => {
     new URL(`${process.env.PC_PROVIDER}`),
     `${process.env.PC_CLIENT_ID}`,
     {
-      id_token_signed_response_alg: process.env.PC_ID_TOKEN_SIGNED_RESPONSE_ALG,
-      userinfo_signed_response_alg: process.env.PC_USERINFO_SIGNED_RESPONSE_ALG || undefined,
+      id_token_signed_response_alg: 'RS256',
+      userinfo_signed_response_alg: 'RS256',
     },
     client.ClientSecretPost(process.env.PC_CLIENT_SECRET),
     configOptions
   )
   return config
+}
+
+// Garde le JWT userinfo brut : l'API BAN vérifie sa signature, `fetchUserInfo` ne la vérifie pas.
+// `userinfo_signed_response_alg` fait refuser une réponse non signée par `fetchUserInfo`, qui ne fait qu'une requête.
+export const fetchSignedUserinfo = async ({ config, accessToken, expectedSub }: {
+  config: client.Configuration
+  accessToken: string
+  expectedSub: string
+}): Promise<{ userinfo: client.UserInfoResponse, jwt: string }> => {
+  let signedUserinfo = ''
+
+  config[client.customFetch] = async (url, options) => {
+    // Le type `FetchBody` d'openid-client accepte un `Uint8Array` plus large que celui du `fetch` de Node.
+    const response = await fetch(url, options as RequestInit)
+    signedUserinfo = await response.clone().text()
+    return response
+  }
+
+  const userinfo = await client.fetchUserInfo(config, accessToken, expectedSub)
+  return { userinfo, jwt: signedUserinfo }
 }
 
 export const AUTHORIZATION_DEFAULT_PARAMS = {

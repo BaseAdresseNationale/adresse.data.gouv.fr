@@ -14,15 +14,27 @@ import {
 } from '../test-utils/auth-modules.mjs'
 
 const PROVIDER_AUTHORIZE = 'https://proconnect.example/authorize'
+const USERINFO_ENDPOINT = 'https://proconnect.example/userinfo'
+const USERINFO_CLAIMS = { sub: 'agent-sub', email: 'agent@thourotte.fr' }
+const customFetch = Symbol('customFetch')
 
-function loadOauth({ secret }) {
+// Like openid-client, the userinfo call goes through the configuration's customFetch.
+async function fetchUserInfo(config, accessToken, expectedSub) {
+  assert.equal(accessToken, 'access-token')
+  assert.equal(expectedSub, USERINFO_CLAIMS.sub)
+  const response = await config[customFetch](USERINFO_ENDPOINT, { method: 'GET', headers: { authorization: `Bearer ${accessToken}` } })
+  await response.text()
+  return USERINFO_CLAIMS
+}
+
+function loadOauth({ secret = 'a'.repeat(32), fetch } = {}) {
   const discoveries = []
   const oauth = loadTsModule({
     url: new URL('./oauth.ts', import.meta.url),
     imports: {
       'openid-client': {
-        discovery: async () => {
-          discoveries.push(true)
+        discovery: async (_server, _clientId, metadata) => {
+          discoveries.push(metadata)
           return {}
         },
         randomNonce: () => 'nonce-value',
@@ -30,6 +42,8 @@ function loadOauth({ secret }) {
         buildAuthorizationUrl: (_config, params) => new URL(`${PROVIDER_AUTHORIZE}?${params}`),
         allowInsecureRequests: () => {},
         ClientSecretPost: () => ({}),
+        customFetch,
+        fetchUserInfo,
       },
       'next/server': nextServer,
       lodash,
@@ -37,13 +51,17 @@ function loadOauth({ secret }) {
       '@/lib/identity': loadIdentityModule({ env: envModule({ SESSION_SECRET: secret }) }),
       '@/utils/url': loadUrlModule(),
     },
-    globals: { process: { env: { HOST: SITE, CALLBACK_URL: '/api/login-callback', PC_PROVIDER: 'https://proconnect.example' } }, console: { error() {} } },
+    globals: {
+      process: { env: { HOST: SITE, CALLBACK_URL: '/api/login-callback', PC_PROVIDER: 'https://proconnect.example' } },
+      console: { error() {} },
+      fetch,
+    },
   })
   return { oauth, discoveries }
 }
 
-const login = ({ secret = 'a'.repeat(32), query = '' } = {}) => {
-  const { oauth, discoveries } = loadOauth({ secret })
+const login = ({ query = '', ...options } = {}) => {
+  const { oauth, discoveries } = loadOauth(options)
   return oauth.getAuthorizationControllerFactory(new nextServer.NextRequest(`${SITE}/api/login?${query}`))
     .then(response => ({ response, discoveries }))
 }
@@ -72,4 +90,28 @@ test('the login sends the agent to ProConnect and remembers only an internal ret
       assert.doesNotMatch(byName[name].at(-1), /Domain=/, name)
     }
   }
+})
+
+// With these settings, openid-client refuses an id_token or a userinfo response not signed in RS256.
+test('the provider configuration requires an id_token and a userinfo response signed in RS256', async () => {
+  const { oauth, discoveries } = loadOauth()
+
+  await oauth.getProviderConfig()
+
+  assert.equal(discoveries.length, 1)
+  assert.equal(discoveries[0].id_token_signed_response_alg, 'RS256')
+  assert.equal(discoveries[0].userinfo_signed_response_alg, 'RS256')
+})
+
+test('the signed userinfo is kept raw', async () => {
+  const fetch = async (url) => {
+    assert.equal(url, USERINFO_ENDPOINT)
+    return new Response('header.payload.signature', { headers: { 'content-type': 'application/jwt' } })
+  }
+  const { oauth } = loadOauth({ fetch })
+
+  const { userinfo, jwt } = await oauth.fetchSignedUserinfo({ config: {}, accessToken: 'access-token', expectedSub: 'agent-sub' })
+
+  assert.equal(jwt, 'header.payload.signature')
+  assert.deepEqual(userinfo, USERINFO_CLAIMS)
 })
