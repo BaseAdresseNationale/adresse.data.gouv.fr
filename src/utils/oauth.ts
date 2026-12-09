@@ -100,10 +100,11 @@ export const getAuthorizationControllerFactory = async (req: NextRequest) => {
     )
 
     const response = NextResponse.redirect(redirectUrl)
+    // `nonce` et `state` durent le temps du navigateur ; le chemin de retour doit survivre à la mise en place de la double authentification chez ProConnect.
     const loginCookies = [
       { name: 'nonce', value: nonce },
       { name: 'state', value: state },
-      ...(returnTo ? [{ name: 'auth_return_to', value: toInternalPath(returnTo), maxAge: 600 }] : []),
+      ...(returnTo ? [{ name: 'auth_return_to', value: toInternalPath(returnTo), maxAge: 3600 }] : []),
     ]
     for (const cookie of loginCookies) {
       appendCookie({ response, ...cookie, httpOnly: true })

@@ -30,16 +30,28 @@ const USERINFO = {
 const IDENTITY_COOKIES_WRITTEN = ['id_token_hint', 'ban_connected']
 
 const created = expiresAt => () => Response.json({ status: 'success', response: { sessionId: SESSION_ID, expiresAt } }, { status: 201 })
+const mfaRequired = () => Response.json({ status: 'error', message: 'Double authentification requise', response: { code: 'mfa_required' } }, { status: 403 })
 const inHours = hours => new Date(Date.now() + hours * 3600 * 1000).toISOString()
 
-function loadCallback({ secure = false, apiAnswer, unsignedUserinfo = false }) {
+// Like openid-client, an error answer of ProConnect is raised once iss and state are checked.
+class AuthorizationResponseError extends Error {
+  constructor({ error, description }) {
+    super(description ?? error)
+    this.error = error
+    this.error_description = description
+  }
+}
+const grantTokens = async () => ({ claims: () => ({ sub: USERINFO.sub }), id_token: 'raw.id.token', access_token: 'access-token' })
+const providerRefusal = ({ error, description }) => async () => {
+  throw new AuthorizationResponseError({ error, description })
+}
+
+function loadCallback({ secure = false, apiAnswer, unsignedUserinfo = false, authorizationCodeGrant = grantTokens }) {
   const apiCalls = []
   const route = loadTsModule({
     url: new URL('./route.ts', import.meta.url),
     imports: {
-      'openid-client': {
-        authorizationCodeGrant: async () => ({ claims: () => ({ sub: USERINFO.sub }), id_token: 'raw.id.token', access_token: 'access-token' }),
-      },
+      'openid-client': { AuthorizationResponseError, authorizationCodeGrant },
       'next/server': nextServer,
       '@/utils/oauth': {
         configOptions: undefined,
@@ -127,6 +139,45 @@ test('when the API refuses the session, the agent lands on the error page withou
       assert.equal(byName[name], undefined, `${label} : ${name}`)
     }
     for (const name of ['nonce', 'state', 'auth_return_to']) assertErased({ byName, name })
+  }
+})
+
+test('when the API requires two-factor authentication, the agent lands on its page without any identity cookie and keeps the return path', async () => {
+  const { response, apiCalls } = await callback({ returnTo: '/commune/60636', apiAnswer: mfaRequired })
+  const byName = setCookiesByName(response)
+
+  assert.equal(apiCalls.length, 1)
+  assert.equal(response.headers.get('location'), `${SITE}/connexion/double-authentification`)
+  for (const name of ['ban_identity', '__Host-ban_identity', ...IDENTITY_COOKIES_WRITTEN]) {
+    assert.equal(byName[name], undefined, name)
+  }
+  for (const name of ['nonce', 'state']) assertErased({ byName, name })
+  assert.equal(byName.auth_return_to, undefined)
+})
+
+test('when ProConnect cannot reach the requested acr, the agent lands on the two-factor page, the API is not called and the return path is kept', async () => {
+  const authorizationCodeGrant = providerRefusal({ error: 'access_denied', description: 'requested ACRs could not be satisfied' })
+  const { response, apiCalls } = await callback({ returnTo: '/commune/60636', authorizationCodeGrant, apiAnswer: created(inHours(12)) })
+  const byName = setCookiesByName(response)
+
+  assert.equal(apiCalls.length, 0)
+  assert.equal(response.headers.get('location'), `${SITE}/connexion/double-authentification`)
+  for (const name of ['nonce', 'state']) assertErased({ byName, name })
+  assert.equal(byName.auth_return_to, undefined)
+})
+
+test('any other refusal of ProConnect keeps the login error page', async () => {
+  const refusals = [
+    { error: 'access_denied', description: 'User cancelled the login' },
+    { error: 'access_denied' },
+    { error: 'login_required', description: 'requested ACRs could not be satisfied' },
+  ]
+  for (const refusal of refusals) {
+    const { response, apiCalls } = await callback({ returnTo: '/commune/60636', authorizationCodeGrant: providerRefusal(refusal), apiAnswer: created(inHours(12)) })
+
+    assert.equal(apiCalls.length, 0, JSON.stringify(refusal))
+    assert.equal(response.headers.get('location'), `${SITE}/connexion/erreur`, JSON.stringify(refusal))
+    for (const name of ['nonce', 'state', 'auth_return_to']) assertErased({ byName: setCookiesByName(response), name })
   }
 })
 

@@ -84,12 +84,20 @@ test('the login sends the agent to ProConnect and remembers only an internal ret
 
     assert.ok(response.headers.get('location').startsWith(PROVIDER_AUTHORIZE), returnTo)
     assert.equal(cookieValue(byName.auth_return_to.at(-1)), saved, returnTo)
+    assert.match(byName.auth_return_to.at(-1), /; Max-Age=3600;/, returnTo)
     assert.equal(cookieValue(byName.nonce.at(-1)), 'nonce-value')
     assert.equal(cookieValue(byName.state.at(-1)), 'state-value')
     for (const name of ['nonce', 'state', 'auth_return_to']) {
       assert.doesNotMatch(byName[name].at(-1), /Domain=/, name)
     }
   }
+})
+
+// "Se reconnecter" on the two-factor page calls /api/login without return_to: the path kept by the callback must survive.
+test('a login without return_to leaves the saved return path untouched', async () => {
+  const { response } = await login()
+
+  assert.equal(setCookiesByName(response).auth_return_to, undefined)
 })
 
 const authorizationParams = response => new URL(response.headers.get('location')).searchParams
