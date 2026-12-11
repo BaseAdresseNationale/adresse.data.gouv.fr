@@ -54,6 +54,30 @@ test('a refused, incomplete or already expired session fails the creation', asyn
   }
 })
 
+test('the 403 mfa_required of the API rejects with MfaRequiredError, any other 403 keeps the generic error', async () => {
+  const mfaRequired = () => Response.json({
+    date: new Date().toISOString(),
+    status: 'error',
+    message: 'Double authentification requise',
+    response: { code: 'mfa_required' },
+  }, { status: 403 })
+  const { api } = loadBanSession(mfaRequired)
+  await assert.rejects(api.createBanSession({ idToken: 'raw.id.token', userinfo: 'raw.userinfo.jwt' }), api.MfaRequiredError)
+
+  const otherAnswers = [
+    ['403 with another code', () => Response.json({ status: 'error', response: { code: 'forbidden' } }, { status: 403 })],
+    ['403 without body', () => new Response(null, { status: 403 })],
+  ]
+  for (const [label, answer] of otherAnswers) {
+    const { api: other } = loadBanSession(answer)
+    await assert.rejects(
+      other.createBanSession({ idToken: 'raw.id.token', userinfo: 'raw.userinfo.jwt' }),
+      error => !(error instanceof other.MfaRequiredError) && error.message === 'Session BAN refusée (403)',
+      label,
+    )
+  }
+})
+
 test('creating a session gives up when the API never answers', { timeout: 10_000 }, async (t) => {
   const silentApi = await startSilentApi()
   t.after(() => silentApi.close())

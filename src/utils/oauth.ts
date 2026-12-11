@@ -59,18 +59,19 @@ export const fetchSignedUserinfo = async ({ config, accessToken, expectedSub }: 
   return { userinfo, jwt: signedUserinfo }
 }
 
-export const AUTHORIZATION_DEFAULT_PARAMS = {
+// Niveaux avec double authentification de la doc ProConnect, les mêmes que ceux qu'exige l'API BAN.
+const MFA_ACR_VALUES = ['eidas0-mfa', 'eidas1-mfa', 'eidas2', 'eidas3']
+
+// Un `acr` essentiel fait proposer par ProConnect la mise en place de la double authentification à l'agent qui ne l'a pas.
+const ID_TOKEN_CLAIMS = process.env.PROCONNECT_REQUIRE_MFA === 'true'
+  ? { amr: { essential: true }, acr: { essential: true, values: MFA_ACR_VALUES } }
+  : { amr: { essential: true } }
+
+const AUTHORIZATION_DEFAULT_PARAMS = {
   redirect_uri: `${process.env.HOST}${process.env.CALLBACK_URL}`,
   scope: process.env.PC_SCOPES,
   login_hint: process.env.LOGIN_HINT || null,
-  acr_values: process.env.ACR_VALUES ? process.env.ACR_VALUES.split(',') : null,
-  claims: {
-    id_token: {
-      amr: {
-        essential: true,
-      },
-    },
-  },
+  claims: { id_token: ID_TOKEN_CLAIMS },
 }
 
 export const getAuthorizationControllerFactory = async (req: NextRequest) => {
@@ -99,10 +100,11 @@ export const getAuthorizationControllerFactory = async (req: NextRequest) => {
     )
 
     const response = NextResponse.redirect(redirectUrl)
+    // `nonce` et `state` durent le temps du navigateur ; le chemin de retour doit survivre à la mise en place de la double authentification chez ProConnect.
     const loginCookies = [
       { name: 'nonce', value: nonce },
       { name: 'state', value: state },
-      ...(returnTo ? [{ name: 'auth_return_to', value: toInternalPath(returnTo), maxAge: 600 }] : []),
+      ...(returnTo ? [{ name: 'auth_return_to', value: toInternalPath(returnTo), maxAge: 3600 }] : []),
     ]
     for (const cookie of loginCookies) {
       appendCookie({ response, ...cookie, httpOnly: true })

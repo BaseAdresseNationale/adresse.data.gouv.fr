@@ -27,7 +27,7 @@ async function fetchUserInfo(config, accessToken, expectedSub) {
   return USERINFO_CLAIMS
 }
 
-function loadOauth({ secret = 'a'.repeat(32), fetch } = {}) {
+function loadOauth({ secret = 'a'.repeat(32), fetch, env = {} } = {}) {
   const discoveries = []
   const oauth = loadTsModule({
     url: new URL('./oauth.ts', import.meta.url),
@@ -52,7 +52,7 @@ function loadOauth({ secret = 'a'.repeat(32), fetch } = {}) {
       '@/utils/url': loadUrlModule(),
     },
     globals: {
-      process: { env: { HOST: SITE, CALLBACK_URL: '/api/login-callback', PC_PROVIDER: 'https://proconnect.example' } },
+      process: { env: { HOST: SITE, CALLBACK_URL: '/api/login-callback', PC_PROVIDER: 'https://proconnect.example', ...env } },
       console: { error() {} },
       fetch,
     },
@@ -84,12 +84,42 @@ test('the login sends the agent to ProConnect and remembers only an internal ret
 
     assert.ok(response.headers.get('location').startsWith(PROVIDER_AUTHORIZE), returnTo)
     assert.equal(cookieValue(byName.auth_return_to.at(-1)), saved, returnTo)
+    assert.match(byName.auth_return_to.at(-1), /; Max-Age=3600;/, returnTo)
     assert.equal(cookieValue(byName.nonce.at(-1)), 'nonce-value')
     assert.equal(cookieValue(byName.state.at(-1)), 'state-value')
     for (const name of ['nonce', 'state', 'auth_return_to']) {
       assert.doesNotMatch(byName[name].at(-1), /Domain=/, name)
     }
   }
+})
+
+// "Se reconnecter" on the two-factor page calls /api/login without return_to: the path kept by the callback must survive.
+test('a login without return_to leaves the saved return path untouched', async () => {
+  const { response } = await login()
+
+  assert.equal(setCookiesByName(response).auth_return_to, undefined)
+})
+
+const authorizationParams = response => new URL(response.headers.get('location')).searchParams
+
+// A former ACR_VALUES left on a host must not add acr_values any more.
+test('with the switch off the login asks ProConnect for amr only, without acr_values', async () => {
+  for (const env of [{ ACR_VALUES: 'eidas1' }, { ACR_VALUES: 'eidas1', PROCONNECT_REQUIRE_MFA: 'false' }]) {
+    const params = authorizationParams((await login({ env })).response)
+
+    assert.equal(params.get('claims'), '{"id_token":{"amr":{"essential":true}}}', JSON.stringify(env))
+    assert.equal(params.has('acr_values'), false, JSON.stringify(env))
+  }
+})
+
+test('with the switch on the login asks ProConnect for a two-factor acr, without acr_values', async () => {
+  const params = authorizationParams((await login({ env: { ACR_VALUES: 'eidas1', PROCONNECT_REQUIRE_MFA: 'true' } })).response)
+
+  assert.equal(
+    params.get('claims'),
+    '{"id_token":{"amr":{"essential":true},"acr":{"essential":true,"values":["eidas0-mfa","eidas1-mfa","eidas2","eidas3"]}}}',
+  )
+  assert.equal(params.has('acr_values'), false)
 })
 
 // With these settings, openid-client refuses an id_token or a userinfo response not signed in RS256.
