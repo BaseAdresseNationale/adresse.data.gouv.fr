@@ -5,7 +5,7 @@ import { Alert } from '@codegouvfr/react-dsfr/Alert'
 
 import ConnectionBox from './ConnectionBox'
 
-function SignInBlock({ onConnect }: { onConnect?: (connectionStatus: boolean, data: Record<string, unknown>) => void }) {
+function SignInBlock() {
   return (
     <div>
       <div className="fr-mb-4w" style={{ maxWidth: '45rem', marginInline: 'auto' }}>
@@ -30,10 +30,7 @@ function SignInBlock({ onConnect }: { onConnect?: (connectionStatus: boolean, da
             </p>
           </>
         )}
-        onConnect={() => {
-          // Rediriger vers l'API de connexion ProConnect
-          window.location.href = '/api/login?return_to=/admin'
-        }}
+        loginUrl="/api/login?return_to=/admin"
       />
     </div>
   )
