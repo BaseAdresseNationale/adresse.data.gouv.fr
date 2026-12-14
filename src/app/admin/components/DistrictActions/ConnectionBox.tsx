@@ -55,7 +55,7 @@ const TeaserAndButtonWrapper = styled.div`
 `
 
 function ConnectionBox({ teaser, onConnect }: {
-  teaser?: string
+  teaser?: React.ReactNode
   onConnect: (connectionStatus: boolean) => void
 }) {
   return (
@@ -69,7 +69,7 @@ function ConnectionBox({ teaser, onConnect }: {
         />
       </TitlePictureWrapper>
       <TeaserAndButtonWrapper>
-        {teaser && <p className="fr-text--sm fr-mb-0">{teaser}</p>}
+        {teaser}
         <div className="fr-mb-2w">
           <ProConnectButton
             onClick={() => onConnect(true)}
