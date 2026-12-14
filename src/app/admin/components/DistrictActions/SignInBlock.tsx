@@ -1,12 +1,24 @@
 'use client'
 
 import React from 'react'
+import { Alert } from '@codegouvfr/react-dsfr/Alert'
 
 import ConnectionBox from './ConnectionBox'
 
 function SignInBlock({ onConnect }: { onConnect?: (connectionStatus: boolean, data: Record<string, unknown>) => void }) {
   return (
     <div>
+      <div className="fr-mb-4w" style={{ maxWidth: '45rem', marginInline: 'auto' }}>
+        <Alert
+          severity="info"
+          small
+          description={(
+            <>
+              Information : Afin de renforcer la sécurité du dispositif d&apos;authentification, l&apos;accès aux services BAN passe à la double authentification avec ProConnect à <strong>partir du 15 janvier 2027</strong>.
+            </>
+          )}
+        />
+      </div>
       <ConnectionBox
         teaser={(
           <>
