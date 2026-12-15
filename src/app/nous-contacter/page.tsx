@@ -30,7 +30,10 @@ export default function NousContacterPage() {
   useClientSidePageTitle('Nous contacter')
   return (
     <>
-      <Breadcrumb currentPageLabel="Nous contacter" segments={[]} />
+      <Breadcrumb
+        currentPageLabel="Nous contacter"
+        segments={[]}
+      />
       <StyledWrapper pageTitle="Nous contacter">
       <section>
         <h2>
@@ -53,7 +56,7 @@ export default function NousContacterPage() {
         <p>
           Vous pouvez en quelques clics créer la Base Adresse Locale de votre commune, y apporter des modifications, et publier les changements pour que ceux-ci soient pris en compte par un maximum d’acteurs. La prise en main est très simple, et ne nécessite pas de compétences informatiques particulières.
         </p>
-        <Link href="/programme-bal" className="fr-link">Votre commune et la base adresse locale</Link>
+        <Link href="/communes/programme-bal" className="fr-link">Votre commune et la base adresse locale</Link>
       </section>
       <section>
         <h2>

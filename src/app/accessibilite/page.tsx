@@ -15,7 +15,10 @@ export default async function Home() {
 
   return (
     <>
-      <Breadcrumb currentPageLabel="Accessibilité" segments={[]} />
+      <Breadcrumb
+        currentPageLabel="Accessibilité"
+        segments={[]}
+      />
       <Section>
         <TextWrapper>
           <Suspense fallback={<p>Chargement...</p>}>

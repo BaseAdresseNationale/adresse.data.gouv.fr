@@ -9,7 +9,7 @@ import { getMarkdown } from '@/lib/markdown'
 import Breadcrumb from '@/layouts/Breadcrumb'
 import type { DataType } from '@/lib/markdown'
 import { CardContainer } from '@/app/outils/page.styled'
-import { TextWrapper } from '../blog/page.styled'
+import { TextWrapper } from '../actualite/blog/page.styled'
 import Badge from '@codegouvfr/react-dsfr/Badge'
 import pageTitle from '@/utils/pageTitle'
 
@@ -459,7 +459,7 @@ export default async function Outils() {
                   <Button
                     className="fr-btn fr-btn--secondary"
                     linkProps={{
-                      href: '/blog/plugin-qgis-pour-integrer-le-geocodeur-de-la-ban',
+                      href: '/actualite/blog/plugin-qgis-pour-integrer-le-geocodeur-de-la-ban',
                     }}
                     size="small"
                   >
@@ -507,7 +507,7 @@ export default async function Outils() {
             footer={(
               <Button
                 linkProps={{
-                  href: '/stats',
+                  href: '/ban/stats',
                 }}
                 size="small"
               >

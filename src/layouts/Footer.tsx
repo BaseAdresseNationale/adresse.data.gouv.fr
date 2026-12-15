@@ -83,7 +83,7 @@ export default function Footer() {
               <>
                 <span>Recevez toutes les informations de la Base Adresse Nationale !</span>
                 <br /><br />
-                <Link href="/newsletters">
+                <Link href="/actualite/newsletters">
                   Découvrez nos dernières newsletters
                 </Link>
               </>),
@@ -222,18 +222,15 @@ export default function Footer() {
             },
             {
               text: 'Statistiques',
-              linkProps: { href: '/stats' },
+              linkProps: { href: '/ban/stats' },
             },
             {
               text: 'Contact',
               linkProps: { href: '/nous-contacter' },
             },
             {
-              text: 'Documentation',
-              linkProps: {
-                href: 'https://doc.adresse.data.gouv.fr/',
-                target: '_blank',
-              },
+              text: 'Plan du site',
+              linkProps: { href: '/plan-du-site' },
             },
             {
               text: 'Supervision BAN/BAL',

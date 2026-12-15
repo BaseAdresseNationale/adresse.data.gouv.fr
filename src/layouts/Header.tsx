@@ -17,6 +17,7 @@ import {
   CornerRibbons,
 } from './Header.styles'
 import Badge from '@codegouvfr/react-dsfr/Badge'
+import type { RegisteredLinkProps } from '@codegouvfr/react-dsfr/link'
 
 const URL_CARTOGRAPHY_BAN = env('NEXT_PUBLIC_URL_CARTOGRAPHY_BAN')
 const DOC_ADRESSE_URL = env('NEXT_PUBLIC_DOC_ADRESSE_URL')
@@ -52,26 +53,34 @@ export const navEntries: MainNavigationProps.Item[] = [
     text: 'La BAN',
     menuLinks: [
       {
-        text: 'Découvrir la Base Adresse Nationale',
-        linkProps: { href: '/decouvrir-la-BAN' },
+        text: 'Présentation de la BAN',
+        linkProps: { href: '/ban' },
       },
-      { text: 'Contenu de la BAN', linkProps: { href: '/contenu-de-la-ban' } },
-      { text: 'État du déploiement', linkProps: { href: '/deploiement-bal' } },
-      { text: 'Statistiques', linkProps: { href: '/stats' } },
+      {
+        text: 'Découvrir la Base Adresse Nationale',
+        linkProps: { href: '/ban/decouvrir-la-BAN' },
+      },
+      { text: 'Contenu de la BAN', linkProps: { href: '/ban/contenu-de-la-ban' } },
+      { text: 'État du déploiement', linkProps: { href: '/ban/deploiement-bal' } },
+      { text: 'Statistiques', linkProps: { href: '/ban/stats' } },
     ],
   },
   {
     text: 'Les communes',
     menuLinks: [
       {
+        text: 'Présentation des communes',
+        linkProps: { href: '/communes' },
+      },
+      {
         text: 'Découvrir le programme Base Adresse Locale',
-        linkProps: { href: '/programme-bal' },
+        linkProps: { href: '/communes/programme-bal' },
       },
       {
         text: 'Consulter la page d’une commune',
-        linkProps: { href: '/commune' },
+        linkProps: { href: '/communes/commune' },
       },
-      { text: 'Webinaires et tutoriels', linkProps: { href: '/formation-en-ligne' } },
+      { text: 'Webinaires et tutoriels', linkProps: { href: '/communes/formation-en-ligne' } },
       {
         text: 'Documentation adressage',
         linkProps: { href: `${DOC_ADRESSE_URL}`, target: '_blank' },
@@ -89,8 +98,12 @@ export const navEntries: MainNavigationProps.Item[] = [
     text: 'La documentation',
     menuLinks: [
       {
+        text: 'Présentation de la documentation',
+        linkProps: { href: '/documentation' },
+      },
+      {
         text: 'Documentation technique BAN',
-        linkProps: { href: '/ressources-et-documentations' },
+        linkProps: { href: '/documentation/ressources-et-documentations' },
       },
       {
         text: 'Documentation adressage',
@@ -143,20 +156,28 @@ export const navEntries: MainNavigationProps.Item[] = [
     ],
   },
   {
-    text: 'L’actualité',
+    text: 'Actualité',
     menuLinks: [
-      { text: 'Les événements', linkProps: { href: '/evenements' } },
+      {
+        text: 'Présentation de l’actualité',
+        linkProps: { href: '/actualite' },
+      },
+      { text: 'Les événements', linkProps: { href: '/actualite/evenements' } },
       {
         text: 'Le blog et les témoignages',
-        linkProps: { href: '/blog' },
+        linkProps: { href: '/actualite/blog' },
       },
-      { text: 'L’Info-lettre', linkProps: { href: '/newsletters' } },
-      { text: 'Les évolutions', linkProps: { href: '/evolutions' } },
+      { text: 'L’Info-lettre', linkProps: { href: '/actualite/newsletters' } },
+      { text: 'Les évolutions', linkProps: { href: '/actualite/evolutions' } },
     ],
   },
   {
     text: 'La communauté',
     menuLinks: [
+      {
+        text: 'Présentation de la communauté',
+        linkProps: { href: '/communaute' },
+      },
       { text: 'Charte de la Base adresse locale', linkProps: { href: '/communaute/charte-base-adresse-locale' } },
       {
         text: 'Organismes partenaires',
@@ -170,6 +191,49 @@ export const navEntries: MainNavigationProps.Item[] = [
       { text: 'Nos usagers', linkProps: { href: '/communaute/usages' } },
       { text: 'Contacter la communauté', linkProps: { href: '/communaute/contacter-la-communaute' } },
     ],
+  },
+]
+
+export type BreadcrumbEntry = {
+  text: React.ReactNode
+  linkProps?: RegisteredLinkProps
+  menuLinks?: BreadcrumbEntry[]
+}
+
+export const breadcrumbEntries: BreadcrumbEntry[] = [
+  {
+    text: 'Accueil',
+    linkProps: { href: '/' },
+  },
+  {
+    text: 'La BAN',
+    linkProps: { href: '/ban' },
+    menuLinks: navEntries[1].menuLinks as BreadcrumbEntry[],
+  },
+  {
+    text: 'Les communes',
+    linkProps: { href: '/communes' },
+    menuLinks: navEntries[2].menuLinks as BreadcrumbEntry[],
+  },
+  {
+    text: 'La documentation',
+    linkProps: { href: '/documentation' },
+    menuLinks: navEntries[3].menuLinks as BreadcrumbEntry[],
+  },
+  {
+    text: 'Les outils',
+    linkProps: { href: '/outils' },
+    menuLinks: navEntries[4].menuLinks as BreadcrumbEntry[],
+  },
+  {
+    text: 'Actualité',
+    linkProps: { href: '/actualite' },
+    menuLinks: navEntries[5].menuLinks as BreadcrumbEntry[],
+  },
+  {
+    text: 'La communauté',
+    linkProps: { href: '/communaute' },
+    menuLinks: navEntries[6].menuLinks as BreadcrumbEntry[],
   },
 ]
 
@@ -221,7 +285,7 @@ export default function Header(
       {
         iconId: 'ri-quill-pen-fill' as const,
         linkProps: {
-          href: '/blog',
+          href: '/actualite/blog',
         },
         text: "Le Blog",
       },

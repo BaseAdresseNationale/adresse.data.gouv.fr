@@ -55,7 +55,7 @@ export function CommuneNavigation({ commune }: CommuneNavigationProps) {
           {
             label: 'Consulter la page commune',
             linkProps: {
-              href: '/commune',
+              href: '/communes/commune',
             },
           },
         ]}

@@ -1,10 +1,9 @@
 'use client'
 
 import { Breadcrumb as BreadcrumbDSFR } from '@codegouvfr/react-dsfr/Breadcrumb'
-import { MainNavigationProps } from '@codegouvfr/react-dsfr/MainNavigation'
 import { usePathname } from 'next/navigation'
 import { ReactNode, useMemo } from 'react'
-import { navEntries } from './Header'
+import { breadcrumbEntries, type BreadcrumbEntry } from './Header'
 import styled from 'styled-components'
 
 import type { RegisteredLinkProps } from '@codegouvfr/react-dsfr/link'
@@ -21,7 +20,7 @@ export const BreadcrumbWrapper = styled.div.attrs({ className: 'fr-container ' }
   }
 `
 
-function getSegments(entries: MainNavigationProps.Item[], pathname: string): Segment[] {
+function getSegments(entries: BreadcrumbEntry[], pathname: string): Segment[] {
   for (const entry of entries) {
     const { menuLinks, text: label, linkProps } = entry
 
@@ -60,13 +59,19 @@ export default function Breadcrumb(
   const pathname = usePathname()
 
   const segments = useMemo(
-    () => (
-      _segments
-        ? [..._segments, { label: currentPageLabel, linkProps: { href: pathname || '' } }]
-        : !pathname || pathname === '/'
-            ? []
-            : getSegments(navEntries, pathname)
-    ),
+    () => {
+      const resolvedSegments = !pathname || pathname === '/'
+        ? []
+        : getSegments(breadcrumbEntries, pathname)
+      const pageSegments = _segments?.length
+        ? _segments
+        : resolvedSegments.slice(0, -1)
+
+      return [
+        ...pageSegments,
+        { label: currentPageLabel, linkProps: { href: pathname || '' } },
+      ]
+    },
     [_segments, currentPageLabel, pathname]
   )
 

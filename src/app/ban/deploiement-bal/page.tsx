@@ -1,7 +1,7 @@
 import { getEPCI } from '@/lib/api-geo'
 import departements from '@/data/departement-center.json'
 import { getStats } from '@/lib/api-ban'
-import DeploiementBALDashboard from '../../components/DeploiementBAL/DeploiementBALDashboard'
+import DeploiementBALDashboard from '../../../components/DeploiementBAL/DeploiementBALDashboard'
 import Section from '@/components/Section'
 import { mapToSearchResult } from '@/lib/deploiement-search'
 import { DeploiementBALSearchResult } from '@/hooks/useStatsDeploiement'

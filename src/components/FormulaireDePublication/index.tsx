@@ -220,7 +220,7 @@ export default function FormulaireDePublication({ initialHabilitation, initialRe
               Pour assurer la cohérence de la donnée, merci de vous assurer d&apos;être bien reparti de la version précédente de la BAL,
               dont une copie est disponible sur{' '}
               <Link
-                href="/commune"
+                href="/communes/commune"
                 rel="noopener noreferrer"
                 className="fr-link fr-link--icon-right"
               >

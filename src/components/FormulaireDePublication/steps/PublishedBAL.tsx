@@ -94,7 +94,7 @@ export function PublishedBAL({ commune, onReset }: PublishedBALProps) {
           <h4>🇫🇷 Vous n’êtes pas seul</h4>
           <p>
             <b>Tous les jours</b> de nouvelles Bases Adresse Locales viennent alimenter la Base Adresse Nationale comme vous venez de le faire.<br />
-            Découvrez l’état du <Link href="/deploiement-bal">déploiement des Bases Adresse Locales</Link> à l’échelle nationale.
+            Découvrez l’état du <Link href="/ban/deploiement-bal">déploiement des Bases Adresse Locales</Link> à l’échelle nationale.
           </p>
         </section>
 
