@@ -10,6 +10,7 @@ interface SectionLandingPageProps {
     title: string
     description: string
     href: string
+    target?: '_blank'
   }[]
 }
 
@@ -30,7 +31,10 @@ export default function SectionLandingPage({
               desc={link.description}
               footer={(
                 <Button
-                  linkProps={{ href: link.href }}
+                  linkProps={{
+                    href: link.href,
+                    target: link.target,
+                  }}
                   priority="secondary"
                   size="small"
                 >

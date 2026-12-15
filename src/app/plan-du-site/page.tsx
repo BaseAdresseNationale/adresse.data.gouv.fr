@@ -9,6 +9,7 @@ export const metadata = pageTitle('Plan du site')
 type SiteMapEntry = {
   title: string
   href?: string
+  target?: '_blank'
   children?: SiteMapEntry[]
 }
 
@@ -33,6 +34,16 @@ const siteMap: SiteMapEntry = {
         { title: 'Le programme Base Adresse Locale', href: '/communes/programme-bal' },
         { title: 'Consulter la page d’une commune', href: '/communes/commune' },
         { title: 'Webinaires et tutoriels', href: '/communes/formation-en-ligne' },
+        {
+          title: 'Documentation adressage',
+          href: process.env.NEXT_PUBLIC_DOC_ADRESSE_URL || 'https://doc.adresse.data.gouv.fr/',
+          target: '_blank',
+        },
+        {
+          title: 'Application Mes adresses',
+          href: 'https://mes-adresses.data.gouv.fr/',
+          target: '_blank',
+        },
       ],
     },
     {
@@ -42,6 +53,11 @@ const siteMap: SiteMapEntry = {
         {
           title: 'Documentation technique BAN',
           href: '/documentation/ressources-et-documentations',
+        },
+        {
+          title: 'Documentation adressage',
+          href: process.env.NEXT_PUBLIC_DOC_ADRESSE_URL || 'https://doc.adresse.data.gouv.fr/',
+          target: '_blank',
         },
       ],
     },
@@ -59,6 +75,11 @@ const siteMap: SiteMapEntry = {
         { title: 'Formulaire de publication', href: '/outils/formulaire-de-publication' },
         { title: 'Notifications BAN', href: '/outils/notifications-ban' },
         { title: 'Fantoir', href: '/outils/fantoir' },
+        {
+          title: 'Supervision BAN/BAL',
+          href: 'https://status.adresse.data.gouv.fr/',
+          target: '_blank',
+        },
       ],
     },
     {
@@ -97,7 +118,7 @@ function SiteMapList({ entry }: { entry: SiteMapEntry }) {
   return (
     <li>
       {entry.href
-        ? <Link className="fr-link" href={entry.href}>{entry.title}</Link>
+        ? <Link className="fr-link" href={entry.href} target={entry.target}>{entry.title}</Link>
         : <span>{entry.title}</span>}
       {entry.children && (
         <ul className="fr-links-group fr-mt-2w">
