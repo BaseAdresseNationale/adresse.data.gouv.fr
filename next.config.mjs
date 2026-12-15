@@ -91,6 +91,11 @@ const redirects = async () => [
     permanent: true,
   },
   {
+    source: '/commune/default-logo.svg',
+    destination: '/communes/commune/default-logo.svg',
+    permanent: true,
+  },
+  {
     source: '/commune/:codeCommune',
     destination: '/communes/commune/:codeCommune',
     permanent: true,

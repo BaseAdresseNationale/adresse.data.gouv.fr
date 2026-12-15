@@ -165,7 +165,7 @@ export default async function CommunePage(props: { params: Promise<CommunePagePr
   return (
     <>
       <Breadcrumb
-        currentPageLabel={`${commune.nomCommune} - ${commune.codeCommune}`}
+        currentPageLabel={commune.codeCommune}
         segments={[
           {
             label: 'Les communes',
