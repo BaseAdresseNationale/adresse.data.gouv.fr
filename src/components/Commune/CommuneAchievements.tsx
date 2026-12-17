@@ -131,7 +131,7 @@ export function CommuneAchievements({ isMini, achievements: { hasProcessedSignal
         : (
             <Tooltip key={title} message={<b>{title}</b>} placement="bottom">
               <StyledAchievementBadge $isMini={isMini} className={`${achieved ? 'green' : 'disabled'}`}>
-                <ResponsiveImage src={icone} alt={`Badge ${title}`} />
+                <ResponsiveImage src={icone} alt={`Badge ${achieved ? 'obtenu' : 'non obtenu'} : ${title}`} />
               </StyledAchievementBadge>
             </Tooltip>
           ))}

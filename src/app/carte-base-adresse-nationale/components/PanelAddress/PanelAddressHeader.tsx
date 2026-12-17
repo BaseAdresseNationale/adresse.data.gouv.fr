@@ -1,5 +1,6 @@
 import DistrictLink from '../DistrictLink'
 import formatNumber from '../../tools/formatNumber'
+import getLangLabel from '../../tools/getLangLabel'
 
 import {
   PanelDistrictLabelPrefix,
@@ -48,7 +49,7 @@ function AddressCard({ address }: AddressCardProps) {
         </AddressMicroTopoLabel>
         {microToponym?.nomVoieAlt && Object.entries(microToponym.nomVoieAlt).map(([lang, odonyme]) => (
           <PanelMicroTopoLabelAlt key={lang}>
-            <PanelMicroTopoLabelAltFlag src={`/img/flags/${lang}.svg`} alt={`Drapeau ${lang}`} />{' '}
+            <PanelMicroTopoLabelAltFlag src={`/img/flags/${lang}.svg`} alt={`Drapeau ${getLangLabel(lang)}`} />{' '}
             {odonyme}
           </PanelMicroTopoLabelAlt>
         ))}

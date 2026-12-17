@@ -41,11 +41,11 @@ export default function DoughnutCounter({ title, valueUp, valueDown, data, optio
     <StyledWrapper>
       <div className="title">{title}</div>
       <div className="value-up">{valueUp}</div>
-      <div className="donut">
-        <Doughnut 
-          data={data} 
+      <div className="donut" aria-hidden="true">
+        <Doughnut
+          data={data}
           options={options}
-          aria-label="Graphique illustratif du pourcentage" />
+        />
       </div>
       <div className="value-down">{valueDown}</div>
     </StyledWrapper>

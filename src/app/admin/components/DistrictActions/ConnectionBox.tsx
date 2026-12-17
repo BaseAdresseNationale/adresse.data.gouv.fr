@@ -63,7 +63,7 @@ function ConnectionBox({ teaser, onConnect }: {
       <TitlePictureWrapper>
         <Image
           src="/img/connection/logo_pro_connect.svg"
-          alt="Connection “PRO Connect”"
+          alt="ProConnect"
           width={80}
           height={80}
         />

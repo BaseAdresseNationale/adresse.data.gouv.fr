@@ -1,4 +1,5 @@
 import DistrictLink from '../DistrictLink'
+import getLangLabel from '../../tools/getLangLabel'
 
 import {
   MicroToponymLabelWrapper,
@@ -28,7 +29,7 @@ function PanelMicroToponymHeader({ microToponym }: PanelMicroToponymHeaderProps)
           {microToponym.nomVoie}
           {microToponym?.nomVoieAlt && Object.entries(microToponym.nomVoieAlt).map(([lang, odonyme]) => (
             <PanelMicroTopoLabelAlt key={lang}>
-              <PanelMicroTopoLabelAltFlag src={`/img/flags/${lang}.svg`} alt={`Drapeau ${lang}`} />{' '}
+              <PanelMicroTopoLabelAltFlag src={`/img/flags/${lang}.svg`} alt={`Drapeau ${getLangLabel(lang)}`} />{' '}
               {odonyme}
             </PanelMicroTopoLabelAlt>
           ))}
