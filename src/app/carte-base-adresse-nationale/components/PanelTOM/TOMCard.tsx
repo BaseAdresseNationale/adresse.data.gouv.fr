@@ -10,7 +10,7 @@ interface TerritoryCardProps {
 const TOMCard: React.FC<TerritoryCardProps> = ({ territory, onSelect }) => {
   return (
     <Card onClick={() => onSelect(territory)}>
-      <Image src={territory.icon} alt={territory.title} width={50} height={50} />
+      <Image src={territory.icon} alt="" width={50} height={50} />
       <label>{territory.title}</label>
     </Card>
   )

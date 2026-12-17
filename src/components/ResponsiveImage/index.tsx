@@ -6,9 +6,10 @@ export interface ResponsiveImageProps {
   style?: React.CSSProperties
   className?: string
   zoomable?: boolean
+  'aria-hidden'?: boolean | 'true' | 'false'
 }
 
-export default function ResponsiveImage({ src, alt, style, className, zoomable = false }: ResponsiveImageProps) {
+export default function ResponsiveImage({ src, alt, style, className, zoomable = false, 'aria-hidden': ariaHidden }: ResponsiveImageProps) {
   if (zoomable) {
     return (
       <ZoomableImage
@@ -31,6 +32,7 @@ export default function ResponsiveImage({ src, alt, style, className, zoomable =
       className={className}
       sizes="100vw"
       style={{ width: '100%', height: 'auto', ...style }}
+      aria-hidden={ariaHidden}
     />
   )
 }

@@ -26,7 +26,7 @@ export default async function DocumentationPage() {
             pageTitle={heroData?.title || ''}
             picture={{
               src: '/img/pages/documentation/image_documentation.svg',
-              alt: 'Illustration pour la documentation',
+              alt: '',
               width: 400,
               height: 310,
             }}

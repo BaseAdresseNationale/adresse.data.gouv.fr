@@ -28,7 +28,7 @@ function BlogCard({ post }: BlogCardProps) {
   return (
     <Card
       key={title}
-      imageAlt="Illustration de l'article"
+      imageAlt=""
       imageUrl={picto}
       linkProps={{ href: `/blog/${slug}` }}
       title={title}

@@ -43,7 +43,7 @@ export default async function Home() {
         pageTitle="La Base Adresse Nationale"
         picture={{
           src: '/img/home_page_hero_ban.svg',
-          alt: 'Illustration de "La Base Adresse Nationale"',
+          alt: '',
           width: 400,
           height: 310,
         }}

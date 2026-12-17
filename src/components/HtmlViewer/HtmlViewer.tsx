@@ -35,7 +35,7 @@ export default function HtmlViewer({ html, isStyled = true, enableImageZoom = fa
       }
 
       const src = node.attribs.src
-      const alt = node.attribs.alt || 'Image de contenu'
+      const alt = node.attribs.alt ?? ''
 
       return (
         <ZoomableImage

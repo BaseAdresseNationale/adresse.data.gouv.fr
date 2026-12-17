@@ -27,7 +27,7 @@ export default function ZoomableImage({
       onClick={() => openImage({ src, alt })}
       className={[styles.zoomableButton, buttonClassName].filter(Boolean).join(' ')}
       style={buttonStyle}
-      aria-label={`${buttonLabel}: ${alt}`}
+      aria-label={alt ? `${buttonLabel} : ${alt}` : buttonLabel}
     >
       <Image {...imageProps} src={src} alt={alt} />
       <span className={styles.indicator} aria-hidden="true">

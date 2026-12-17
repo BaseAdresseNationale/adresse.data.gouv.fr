@@ -37,7 +37,7 @@ export default async function ApiAdresse() {
             pageTitle={heroData?.title || ''}
             picture={{
               src: '/img/pages/outils/compass2.svg',
-              alt: 'Documentation API - Boussole',
+              alt: '',
               width: 150,
               height: 150,
             }}

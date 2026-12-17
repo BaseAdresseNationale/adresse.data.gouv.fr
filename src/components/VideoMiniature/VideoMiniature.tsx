@@ -13,7 +13,7 @@ interface VideoMiniatureProps {
 export default function VideoMiniature({ title, image, link }: VideoMiniatureProps) {
   return (
     <StyledWrapper href={link.href} target={link.target}>
-      <ResponsiveImage src={image} alt={title} />
+      <ResponsiveImage src={image} alt="" />
       <h3>{title}</h3>
     </StyledWrapper>
   )
