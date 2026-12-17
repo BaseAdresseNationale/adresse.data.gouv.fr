@@ -125,6 +125,7 @@ function StatsPage() {
           <div className="chart-wrapper">
             <Chart
               type="line"
+              title="Graphique du nombre de recherches de composants d’adresses"
               data={dataMonthlyLookup}
               axisDef={axisDefDataMonthlyLookup}
             />
@@ -147,6 +148,7 @@ function StatsPage() {
           <div className="chart-wrapper">
             <Chart
               type="bar"
+              title="Graphique du nombre de téléchargements des données de la BAN"
               data={dataDailyDownload}
               axisDef={axisDefDailyDownload}
             />
@@ -180,6 +182,7 @@ function StatsPage() {
           <div className="chart-wrapper">
             <Chart
               type="line"
+              title="Graphique de l’évolution du nombre de BALs publiées"
               data={dataStateBal?.firsts_publications}
               axisDef={axisDefFirstsPublications}
             />
@@ -190,6 +193,7 @@ function StatsPage() {
           <div className="chart-wrapper">
             <Chart
               type="area"
+              title="Graphique de l’évolution de la composition de la Base adresse Nationale"
               data={dataStateBal?.sources_publication_ban}
               axisDef={axisDefSourcesPublicationBan}
               continuousXAxis
@@ -209,6 +213,7 @@ function StatsPage() {
           <div className="chart-wrapper">
             <Chart
               type="line"
+              title="Graphique du nombre de visites sur le site web de l’adresse"
               data={dataBanVisit}
               axisDef={axisDefDataBanVisit}
             />

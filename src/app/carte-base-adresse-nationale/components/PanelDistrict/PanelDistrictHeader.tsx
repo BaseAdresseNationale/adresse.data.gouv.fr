@@ -37,7 +37,7 @@ function PanelDistrictHeader({ district, logo }: PanelDistrictHeaderProps) {
               alt="Logo de la commune"
               {...COMMUNE_LOGO_PANEL_PRESET}
             />
-            {certificatedAddressPercent > 98 && <DistrictLogoBadge title={`Les adresse de cette commune sont certifiées à ${certificatedAddressPercent}%`} />}
+            {certificatedAddressPercent > 98 && <DistrictLogoBadge title={`Les adresses de cette commune sont certifiées à ${certificatedAddressPercent}%`} />}
           </DistrictLogoWrapper>
           <DistrictLabelWrapper>
             <DistrictLabelPrefix>Commune de </DistrictLabelPrefix>
