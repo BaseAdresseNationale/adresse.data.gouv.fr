@@ -4,7 +4,7 @@
     "picto": "/img/picto-fr/calendar.svg",
     "alt": "picto calendrier",
     "link": {
-      "href": "/formation-en-ligne",
+      "href": "/communes/formation-en-ligne",
       "target": "_self"
     },
     "tags": ["Formation en ligne"]

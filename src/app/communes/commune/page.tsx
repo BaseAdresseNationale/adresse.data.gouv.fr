@@ -15,7 +15,7 @@ export default function VotreCommuneEtSaBALPage() {
 
   const handleSelectDistrict = useCallback((feature: GeoJSON.Feature) => {
     const { citycode: codeCommune } = feature?.properties || {}
-    router.push(`/commune/${codeCommune}`)
+    router.push(`/communes/commune/${codeCommune}`)
   }, [router])
 
   return (

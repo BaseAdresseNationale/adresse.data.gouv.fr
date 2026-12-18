@@ -41,8 +41,103 @@ const withBundleAnalyzer = NextBundleAnalyzer({
 
 const redirects = async () => [
   {
+    source: '/la-ban',
+    destination: '/ban',
+    permanent: true,
+  },
+  {
+    source: '/la-ban/:path*',
+    destination: '/ban/:path*',
+    permanent: true,
+  },
+  {
+    source: '/les-communes',
+    destination: '/communes',
+    permanent: true,
+  },
+  {
+    source: '/les-communes/:path*',
+    destination: '/communes/:path*',
+    permanent: true,
+  },
+  {
+    source: '/decouvrir-la-BAN',
+    destination: '/ban/decouvrir-la-BAN',
+    permanent: true,
+  },
+  {
+    source: '/contenu-de-la-ban',
+    destination: '/ban/contenu-de-la-ban',
+    permanent: true,
+  },
+  {
+    source: '/deploiement-bal',
+    destination: '/ban/deploiement-bal',
+    permanent: true,
+  },
+  {
+    source: '/stats',
+    destination: '/ban/stats',
+    permanent: true,
+  },
+  {
+    source: '/programme-bal',
+    destination: '/communes/programme-bal',
+    permanent: true,
+  },
+  {
+    source: '/commune',
+    destination: '/communes/commune',
+    permanent: true,
+  },
+  {
+    source: '/commune/default-logo.svg',
+    destination: '/communes/commune/default-logo.svg',
+    permanent: true,
+  },
+  {
+    source: '/commune/:codeCommune',
+    destination: '/communes/commune/:codeCommune',
+    permanent: true,
+  },
+  {
+    source: '/formation-en-ligne',
+    destination: '/communes/formation-en-ligne',
+    permanent: true,
+  },
+  {
+    source: '/evenements',
+    destination: '/actualite/evenements',
+    permanent: true,
+  },
+  {
+    source: '/blog',
+    destination: '/actualite/blog',
+    permanent: true,
+  },
+  {
+    source: '/blog/:path',
+    destination: '/actualite/blog/:path',
+    permanent: true,
+  },
+  {
+    source: '/newsletters',
+    destination: '/actualite/newsletters',
+    permanent: true,
+  },
+  {
+    source: '/evolutions',
+    destination: '/actualite/evolutions',
+    permanent: true,
+  },
+  {
     source: '/ressources',
-    destination: '/ressources-et-documentations',
+    destination: '/documentation/ressources-et-documentations',
+    permanent: true,
+  },
+  {
+    source: '/ressources-et-documentations',
+    destination: '/documentation/ressources-et-documentations',
     permanent: true,
   },
   {
@@ -57,12 +152,12 @@ const redirects = async () => [
   },
   {
     source: '/gerer-mes-adresses',
-    destination: '/programme-bal',
+    destination: '/communes/programme-bal',
     permanent: true,
   },
   {
     source: '/bases-locales',
-    destination: '/programme-bal',
+    destination: '/communes/programme-bal',
     permanent: true,
   },
   {
@@ -127,12 +222,12 @@ const redirects = async () => [
   },
   {
     source: '/bases-locales/temoignages',
-    destination: '/blog',
+    destination: '/actualite/blog',
     permanent: true,
   },
   {
     source: '/bases-locales/temoignages/:path',
-    destination: '/blog/:path',
+    destination: '/actualite/blog/:path',
     permanent: true,
   },
   {
@@ -212,7 +307,7 @@ const redirects = async () => [
   },
   {
     source: '/indicateurs',
-    destination: '/stats',
+    destination: '/ban/stats',
     permanent: true,
   },
   {

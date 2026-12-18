@@ -15,14 +15,14 @@ import {
   getBanStatsData,
   fetcher,
   getBalStatsData,
-} from './utils/helper'
+} from '../../stats/utils/helper'
 import {
   defDataDailyDownload,
   defDataMonthlyLookup,
   defDataBanVisit,
   defDataFirstsPublications,
   defDataSourcesPublicationBan,
-} from './utils/stats-config-data'
+} from '../../stats/utils/stats-config-data'
 import useClientSidePageTitle from '@/utils/useClientSidePageTitle'
 
 const URL_GET_STATS_DOWNLOAD_DAY = '/stats/daily-download'
@@ -198,7 +198,7 @@ function StatsPage() {
 
 
           <div>
-            <Link href="/deploiement-bal">Plus d&apos;informations sur l&apos;état du déploiement des Bases Adresses Locales</Link>
+            <Link href="/ban/deploiement-bal">Plus d&apos;informations sur l&apos;état du déploiement des Bases Adresses Locales</Link>
           </div>
         </Section>
 

@@ -50,7 +50,7 @@ export default async function Home() {
         footerLinks={[
           {
             label: 'Découvrir la Base Adresse Nationale',
-            href: '/decouvrir-la-BAN',
+            href: '/ban/decouvrir-la-BAN',
           },
         ]}
       >
@@ -172,7 +172,7 @@ export default async function Home() {
               iconId="fr-icon-arrow-right-line"
               iconPosition="right"
               linkProps={{
-                href: '/blog',
+                href: '/actualite/blog',
               }}
               priority="primary"
             >

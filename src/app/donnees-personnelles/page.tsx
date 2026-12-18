@@ -8,7 +8,10 @@ export const metadata = pageTitle('Données')
 export default async function Home() {
   return (
     <>
-      <Breadcrumb currentPageLabel="Données personnelles" segments={[]} />
+      <Breadcrumb
+        currentPageLabel="Données personnelles"
+        segments={[]}
+      />
       <Section pageTitle="Données Personnelles">
       <div className="on-this-page">
         <div className="text-wrapper">

@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server'
 export function proxy(request: NextRequest) {
   const isBlogMaintenance = process.env.NEXT_PUBLIC_BLOG_MAINTENANCE_MODE === 'true';
 
-  if (isBlogMaintenance && request.nextUrl.pathname.startsWith('/blog')) {
+  if (isBlogMaintenance && request.nextUrl.pathname.startsWith('/actualite/blog')) {
 
     const url = request.nextUrl.clone();
     url.pathname = '/blog-maintenance';
@@ -21,6 +21,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/blog/:path*'
+    '/actualite/blog/:path*'
   ],
 };

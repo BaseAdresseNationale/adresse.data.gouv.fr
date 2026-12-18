@@ -111,7 +111,7 @@ export default async function ProgrammeBALPage() {
               <div className="fr-col-md-5 cta-card">
                 <h3>Avec accompagnement</h3>
                 <Link
-                  href="/formation-en-ligne"
+                  href="/communes/formation-en-ligne"
                   className="fr-link--icon-right fr-icon-arrow-right-line fr-link"
                 >
                   Suivre nos formations

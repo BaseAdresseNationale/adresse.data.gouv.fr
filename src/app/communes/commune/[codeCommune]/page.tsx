@@ -18,14 +18,14 @@ import { getCommuneAchievements } from '@/lib/commune'
 import { getCommunesPrecedentes } from '@/lib/api-insee'
 
 // tips : https://github.com/PostHog/posthog/issues/26016#issuecomment-2629036307
-const SaveUrlClient = dynamicImport(() => import('../../../components/SaveUrlClient'), { ssr: !!false })
-const CommuneDownloadSection = dynamicImport(() => import('../../../components/Commune/CommuneDownloadSection'), { ssr: !!false })
-const CommuneNavigation = dynamicImport(() => import('../../../components/Commune/CommuneNavigation'), { ssr: !!false })
-const CommuneActions = dynamicImport(() => import('../../../components/Commune/CommuneActions'), { ssr: !!false })
-const CommuneAchievements = dynamicImport(() => import('../../../components/Commune/CommuneAchievements'), { ssr: !!false })
-const CommuneUpdatesSection = dynamicImport(() => import('../../../components/Commune/CommuneUpdatesSection'), { ssr: !!false })
-const CommuneCertificationBar = dynamicImport(() => import('../../../components/Commune/CommuneCertificationBar'), { ssr: !!false })
-const CommuneAdministrationBlock = dynamicImport(() => import('../../../components/Commune/CommuneAdministrationBlock'), { ssr: !!false })
+const SaveUrlClient = dynamicImport(() => import('../../../../components/SaveUrlClient'), { ssr: !!false })
+const CommuneDownloadSection = dynamicImport(() => import('../../../../components/Commune/CommuneDownloadSection'), { ssr: !!false })
+const CommuneNavigation = dynamicImport(() => import('../../../../components/Commune/CommuneNavigation'), { ssr: !!false })
+const CommuneActions = dynamicImport(() => import('../../../../components/Commune/CommuneActions'), { ssr: !!false })
+const CommuneAchievements = dynamicImport(() => import('../../../../components/Commune/CommuneAchievements'), { ssr: !!false })
+const CommuneUpdatesSection = dynamicImport(() => import('../../../../components/Commune/CommuneUpdatesSection'), { ssr: !!false })
+const CommuneCertificationBar = dynamicImport(() => import('../../../../components/Commune/CommuneCertificationBar'), { ssr: !!false })
+const CommuneAdministrationBlock = dynamicImport(() => import('../../../../components/Commune/CommuneAdministrationBlock'), { ssr: !!false })
 import { CertificateTypeEnum } from '@/types/api-ban.types'
 import { getSignalements } from '@/lib/api-signalement'
 import { getPartenairesDeLaCharte } from '@/lib/api-bal-admin'
@@ -33,6 +33,7 @@ import { SignalementStatusEnum } from '@/types/api-signalement.types'
 import { notFound } from 'next/navigation'
 import { ClientTypeEnum } from '@/types/partenaire.types'
 import { Metadata } from 'next'
+import Breadcrumb from '@/layouts/Breadcrumb'
 
 export const revalidate = 0
 interface CommunePageProps {
@@ -163,6 +164,19 @@ export default async function CommunePage(props: { params: Promise<CommunePagePr
 
   return (
     <>
+      <Breadcrumb
+        currentPageLabel={commune.codeCommune}
+        segments={[
+          {
+            label: 'Les communes',
+            linkProps: { href: '/communes' },
+          },
+          {
+            label: 'Consulter la page d’une commune',
+            linkProps: { href: '/communes/commune' },
+          },
+        ]}
+      />
       <SaveUrlClient />
       <CommuneNavigation commune={commune} />
       <StyledCommunePage $certificationPercentage={certificationPercentage}>
