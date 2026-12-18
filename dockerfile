@@ -1,5 +1,5 @@
 # Étape 1 : Construction de l'image avec les variables d'environnement injectées
-FROM node:26.13.1-alpine3.24 AS builder
+FROM node:26.15.1-alpine3.24 AS builder
 
 # Définit le répertoire de travail
 WORKDIR /app
@@ -68,7 +68,7 @@ RUN npm i sharp
 RUN npm run build
 
 # Étape 2 : Image de production
-FROM node:26.13.1-alpine3.24
+FROM node:26.15.1-alpine3.24
 
 # Définit le répertoire de travail
 WORKDIR /app
