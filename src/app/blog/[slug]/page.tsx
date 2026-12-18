@@ -56,6 +56,10 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
           ALLOWED_ATTR: ['href'],
         })
       : ''
+  // Texte de la légende, repris à l'identique dans l'aria-label de la figure (RGAA 1.9)
+  const featureImageCaptionText = typeof featureImageCaption === 'string'
+    ? (DOMPurify.sanitize(featureImageCaption, { RETURN_DOM: true }).textContent || '').replace(/\s+/g, ' ').trim()
+    : ''
 
   return (
     <>
@@ -108,7 +112,7 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
 
             {featureImage && (
               <ImageWrapper>
-                <figure>
+                <figure {...(featureImageCaptionText ? { role: 'figure', 'aria-label': featureImageCaptionText } : {})}>
                   <ResponsiveImage src={featureImage} alt={title} zoomable />
                   {typeof featureImageCaption === "string" && (
                     <figcaption>
