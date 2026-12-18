@@ -249,7 +249,7 @@ export default function ImageLightboxProvider({ children }: ImageLightboxProvide
       <modal.Component
         className="image-lightbox-modal"
         size="large"
-        title={`Agrandissement de l'image : ${activeImageAlt}`}
+        title={activeImageAlt ? `Agrandissement de l'image : ${activeImageAlt}` : "Agrandissement de l'image"}
       >
         {activeImage && (
           <div className="image-lightbox-modal__image-wrapper">

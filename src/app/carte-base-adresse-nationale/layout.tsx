@@ -85,8 +85,8 @@ function Carto({ children }: { children: ReactNode }) {
         <SearchBAN />
 
         <MapParamsWrapper $isHidden={!displayMenuConfig}>
-          <RingButton tooltip="Légende" className={isLegendVisible ? 'ri-close-large-line' : 'ri-apps-2-line'} onClick={() => togglePanel('legend')} $isActive={isLegendVisible} $isButtonAvailable />
-          <RingButton tooltip="Zoom sur un territoire" className={isTOMVisible ? 'ri-close-large-line' : 'ri-earth-line'} onClick={() => togglePanel('tom')} $isActive={isTOMVisible} $isButtonAvailable />
+          <RingButton tooltip="Légende" aria-label="Légende" className={isLegendVisible ? 'ri-close-large-line' : 'ri-apps-2-line'} onClick={() => togglePanel('legend')} $isActive={isLegendVisible} $isButtonAvailable />
+          <RingButton tooltip="Zoom sur un territoire" aria-label="Zoom sur un territoire" className={isTOMVisible ? 'ri-close-large-line' : 'ri-earth-line'} onClick={() => togglePanel('tom')} $isActive={isTOMVisible} $isButtonAvailable />
           <RingButton
             ref={layersButtonRef}
             tooltip="Couches"

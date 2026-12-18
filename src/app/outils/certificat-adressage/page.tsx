@@ -30,7 +30,7 @@ export default async function Home() {
             pageTitle={heroData?.title || ''}
             picture={{
               src: '/img/pages/certificat-adressage/certificate_cqps.svg',
-              alt: 'Illustration pour le certificat',
+              alt: '',
               width: 400,
               height: 310,
             }}

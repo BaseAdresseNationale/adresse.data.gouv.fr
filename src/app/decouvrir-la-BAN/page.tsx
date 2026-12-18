@@ -28,7 +28,7 @@ export default async function Home() {
             pageTitle={heroData?.title || ''}
             picture={{
               src: '/img/pages/decouvrir_la_BAN/illustration-ban.svg',
-              alt: 'Illustration de "La Base Adresse Nationale"',
+              alt: '',
               width: 400,
               height: 310,
             }}

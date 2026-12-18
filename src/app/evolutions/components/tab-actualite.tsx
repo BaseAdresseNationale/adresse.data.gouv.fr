@@ -59,7 +59,7 @@ function TabActualite({item, data, index}: Tab) {
                             item.illustrationDownloadUrl &&
                             <ResponsiveImage
                                 src={item.illustrationDownloadUrl}
-                                alt={item.titre}
+                                alt=""
                                 style={{ maxWidth: '200px', objectFit: 'cover' }}
                             />
                         }

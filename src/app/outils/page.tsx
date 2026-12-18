@@ -31,7 +31,7 @@ export default async function Outils() {
             pageTitle={heroData?.title || ''}
             picture={{
               src: '/img/pages/outils/in-progress.svg',
-              alt: 'Illustration des "Outils et APIs"',
+              alt: '',
               width: 400,
               height: 310,
             }}
@@ -51,7 +51,7 @@ export default async function Outils() {
               title="L'explorateur BAN"
               titleAs="h5"
               desc="Chercher des adresses dans la Base Adresse Nationale."
-              imageAlt="explorateur ban"
+              imageAlt=""
               imageUrl="/img/pages/outils/outils-ban.png"
               nativeImgProps={{ style: { objectFit: 'contain' } }}
               className="fr-card--horizontal-tier fr-card--md"
@@ -70,7 +70,7 @@ export default async function Outils() {
               title="Téléchargement des données"
               titleAs="h5"
               desc="Télécharger les données de la Base Adresse Nationale (BAN)"
-              imageAlt="Téléchargement des données"
+              imageAlt=""
               imageUrl="/img/pages/outils/telechargement.png"
               nativeImgProps={{ style: { objectFit: 'contain' } }}
               className="fr-card--md fr-card--horizontal-tier"
@@ -106,7 +106,7 @@ export default async function Outils() {
               title="Service de géocodage"
               titleAs="h5"
               desc="Effectuer rapidement une recherche d’adresse, et récupérer ses coordonnées. Géocodage direct et inverse, unitaire et en masse."
-              imageAlt="Illustration service de géocodage"
+              imageAlt=""
               imageUrl="/img/pages/outils/service-geocodage.png"
               nativeImgProps={{ style: { objectFit: 'contain' } }}
               className="fr-card--horizontal-tier fr-card--md"
@@ -125,7 +125,7 @@ export default async function Outils() {
               title="Service d'autocomplétion"
               titleAs="h5"
               desc="Faciliter la saisie en suggérant des localisants probables au fur et à mesure de la saisie d’adresses ou de noms de lieux."
-              imageAlt="Illustration le service d'autocomplétion du géocodeur"
+              imageAlt=""
               imageUrl="/img/pages/outils/autocompletion.png"
               nativeImgProps={{ style: { objectFit: 'contain' } }}
               className="fr-card--horizontal-tier fr-card--md"
@@ -146,7 +146,7 @@ export default async function Outils() {
               title="Géocodeur CSV"
               titleAs="h5"
               desc="Géocoder facilement une liste d'adresses à partir d'un fichier CSV."
-              imageAlt="Illustration pour le géocodeur csv"
+              imageAlt=""
               imageUrl="/img/pages/outils/geocodeur-csv.png"
               nativeImgProps={{ style: { objectFit: 'contain' } }}
               className="fr-card--horizontal-tier fr-card--md"
@@ -165,7 +165,7 @@ export default async function Outils() {
               title="Certificat d'adressage"
               titleAs="h5"
               desc="Générer un certificat d'adressage officiel en un clic"
-              imageAlt="Illustation certificat d'adressage"
+              imageAlt=""
               imageUrl="/img/pages/certificat-adressage/certificate_outils.png"
               nativeImgProps={{ style: { objectFit: 'contain' } }}
               className="fr-card--horizontal-tier fr-card--md"
@@ -184,7 +184,7 @@ export default async function Outils() {
               title="Signalement"
               titleAs="h5"
               desc="Description texte SM regular Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et"
-              imageAlt="signalement"
+              imageAlt=""
               imageUrl="./img/pages/outils/signalement.png"
               className="fr-card--horizontal-tier fr-card--md"
               footer={(
@@ -437,7 +437,7 @@ export default async function Outils() {
             title="PlugIN QGIS Géocodage"
             titleAs="h5"
             desc="Accéder directement depuis QGIS aux services de la Géoplateforme, dont le service de géocodage unitaire et en fichiers"
-            imageAlt="Illustration service de géocodage"
+            imageAlt=""
             imageUrl="/img/pages/outils/qgis.png"
             nativeImgProps={{ style: { objectFit: 'contain' } }}
             className="fr-card--horizontal-tier fr-card--md"
@@ -480,7 +480,7 @@ export default async function Outils() {
             title="Supervision des outils et Apis"
             titleAs="h5"
             desc="Consulter la disponibilité des différents composants de l'écosystème adresse grâce à un outil de monitoring."
-            imageAlt="Image pour les outils de supervision"
+            imageAlt=""
             imageUrl="/img/pages/outils/serveur-status.png"
             nativeImgProps={{ style: { objectFit: 'contain' } }}
             className="fr-card--horizontal-tier fr-card--md"
@@ -500,7 +500,7 @@ export default async function Outils() {
             title="Les métriques d'impact"
             titleAs="h5"
             desc="Consulter les statistiques sur la BAN"
-            imageAlt="Image pour les métriques"
+            imageAlt=""
             imageUrl="/img/pages/outils/stats.png"
             nativeImgProps={{ style: { objectFit: 'contain' } }}
             className="fr-card fr-card--horizontal-tier fr-card--md"
@@ -519,7 +519,7 @@ export default async function Outils() {
             title={(<>Notifications BAN <Badge noIcon severity="info">BETA</Badge></>)}
             titleAs="h5"
             desc="Recevoir les alertes et notifications du système de traitement des données BAN en temps réel."
-            imageAlt="Image pour les notifications BAN"
+            imageAlt=""
             imageUrl="/img/pages/outils/notification-ban.png"
             nativeImgProps={{ style: { objectFit: 'contain' } }}
             className="fr-card--horizontal-tier fr-card--md"

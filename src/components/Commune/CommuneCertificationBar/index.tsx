@@ -44,7 +44,7 @@ export function CommuneCertificationBar({
       <CardWrapper>
         <div className="publication-recap">
           <label>
-            <i className="fr-icon-send-plane-line" />
+            <i className="fr-icon-send-plane-line" aria-hidden="true" />
             Mode de publication
           </label>
           <div>
@@ -56,7 +56,7 @@ export function CommuneCertificationBar({
         </div>
         <div className="publication-recap">
           <label>
-            <i className="ri-plug-line" />
+            <i className="ri-plug-line" aria-hidden="true" />
             Source
           </label>
           <div>
@@ -68,7 +68,7 @@ export function CommuneCertificationBar({
         </div>
         <div className="publication-recap">
           <label>
-            <i className="fr-icon-refresh-line" />
+            <i className="fr-icon-refresh-line" aria-hidden="true" />
             Dernière mise à jour
           </label>
           <div>
@@ -85,14 +85,14 @@ export function CommuneCertificationBar({
       <CardWrapper>
         <div className="publication-recap">
           <label>
-            <i className="ri-links-line" />
+            <i className="ri-links-line" aria-hidden="true" />
             Code INSEE
           </label>
           <div>{commune.codeCommune}</div>
         </div>
         <div className="publication-recap">
           <label>
-            <i className="ri-signpost-line" />
+            <i className="ri-signpost-line" aria-hidden="true" />
             {Number(commune.codesPostaux.length) > 1 ? (
               <>
                 <b>{formatNumber(commune.codesPostaux.length)}</b>&nbsp;codes
@@ -106,7 +106,7 @@ export function CommuneCertificationBar({
         </div>
         <div className="publication-recap">
           <label>
-            <i className="ri-key-line" />
+            <i className="ri-key-line" aria-hidden="true" />
             Identifiant BAN commune :
           </label>
           <div>{banId || "-"}</div>

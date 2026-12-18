@@ -7,7 +7,7 @@ export default async function LoginPage() {
       pageTitle="S'identifier avec ProConnect sur La Base Adresse Nationale"
       picture={{
         src: '/img/home_page_hero_ban.svg',
-        alt: 'Illustration de "La Base Adresse Nationale"',
+        alt: '',
         width: 400,
         height: 310,
       }}

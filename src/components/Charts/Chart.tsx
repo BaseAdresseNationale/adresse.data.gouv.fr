@@ -22,7 +22,6 @@ import AxisTickByDate from './AxisTicksByDate'
 import ChartsCustomTooltip from './ChartsCustomTooltips'
 import ChartsCustomAxisLabel from './ChartsCustomAxisLabel'
 import React from 'react'
-import { FC } from 'react'
 
 const renderColorfulLegendText = (value: any, entry: { color: string }) => {
   const { color } = entry
@@ -118,6 +117,7 @@ const getYearlyTicks = (data: any[] = []): number[] => {
 }
 
 interface CartesianChartProps {
+  title: string
   type: 'area' | 'bar' | 'line' | 'scatter'
   data?: any[]
   axisDef: Record<string, any>
@@ -126,7 +126,7 @@ interface CartesianChartProps {
   continuousXAxis?: boolean
 }
 
-export default function CartesianChart({ type, data, axisDef, totalKeyName: totalKeyNameProps, continuousXAxis }: CartesianChartProps) {
+export default function CartesianChart({ title, type, data, axisDef, totalKeyName: totalKeyNameProps, continuousXAxis }: CartesianChartProps) {
   const dataList = Object.entries(axisDef).map(([dataKey, areaItem], index) => ({
     ...defaultArea,
     dataKey,
@@ -148,6 +148,7 @@ export default function CartesianChart({ type, data, axisDef, totalKeyName: tota
     const isComposed = dataList.some(({ chartType }) => chartType && chartType !== type)
     const Chart = isComposed ? ComposedChart : typeComponents[type].chart
     return (
+      <div role="img" aria-label={title}>
       <ResponsiveContainer width="100%" height={560}>
         <Chart
           data={data}
@@ -228,6 +229,7 @@ export default function CartesianChart({ type, data, axisDef, totalKeyName: tota
         </Chart>
 
       </ResponsiveContainer>
+      </div>
     )
   }
 

@@ -26,7 +26,7 @@ export default function GlobalError({
             title="Erreur"
             subTitle="Erreur inattendue"
             imgSrc="/img/global-error.svg"
-            imgAlt="Illustration d’erreur"
+            imgAlt=""
           >
             <p>
               Une erreur inattendue est survenue.<br />

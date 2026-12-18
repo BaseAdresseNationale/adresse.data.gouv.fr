@@ -26,7 +26,7 @@ export default async function ContactCommunautePage() {
             pageTitle={heroData?.title || ''}
             picture={{
               src: '/img/pages/contact_communaute/image_communaute.svg',
-              alt: 'Illustration pour représenter la communauté',
+              alt: '',
               width: 400,
               height: 310,
             }}
